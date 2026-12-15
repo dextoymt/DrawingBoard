@@ -98,6 +98,7 @@ export function Canvas({
     [onSizeChange],
   );
 
+
   /** Turn the collected points into a Stroke and hand it to the parent. */
   const commitPenStroke = useCallback(() => {
     const points = pointsRef.current;
