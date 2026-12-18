@@ -1,12 +1,14 @@
 /**
  * AboutScreen — displays app branding (logo, name, version) and the project team.
  */
+import { Feather } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IconButton } from '../components/IconButton';
-import { APP_INFO } from '../constants/appInfo';
+import { TeamMemberCard } from '../components/TeamMemberCard';
+import { APP_INFO, TEAM_MEMBERS } from '../constants/appInfo';
 import { colors, fontSize, radius, spacing } from '../theme';
 import type { RootStackParamList } from '../types';
 import { selectionFeedback } from '../utils/haptics';
@@ -60,6 +62,24 @@ export function AboutScreen({ navigation }: Props) {
             <Text style={styles.versionText}>Version {APP_INFO.version}</Text>
           </View>
           <Text style={styles.tagline}>{APP_INFO.tagline}</Text>
+        </View>
+
+        {/* ---- Developers section ------------------------------------- */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Developers</Text>
+          <View style={styles.memberList}>
+            {TEAM_MEMBERS.map((member) => (
+              <TeamMemberCard key={member.id} member={member} />
+            ))}
+          </View>
+        </View>
+
+        {/* ---- Footer info card --------------------------------------- */}
+        <View style={styles.footerCard}>
+          <Feather name="layers" size={16} color={colors.accentLight} />
+          <Text style={styles.footerText}>
+            Built with React Native &amp; Expo for smooth mobile sketching.
+          </Text>
         </View>
       </ScrollView>
     </View>
@@ -144,5 +164,36 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
     fontSize: fontSize.sm,
     lineHeight: 20,
+  },
+  section: {
+    gap: spacing.sm,
+  },
+  sectionTitle: {
+    color: colors.textSecondary,
+    fontSize: fontSize.sm,
+    fontWeight: '700',
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    paddingHorizontal: spacing.xs,
+  },
+  memberList: {
+    gap: spacing.sm,
+  },
+  footerCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+  },
+  footerText: {
+    flex: 1,
+    color: colors.textSecondary,
+    fontSize: fontSize.xs,
+    lineHeight: 18,
   },
 });

@@ -23,6 +23,7 @@ is split into small, reusable pieces that are easy to explain in a viva.
 | 10 | **Haptic feedback** when picking a tool / colour / size | `src/utils/haptics.ts` |
 | 11 | **Back button safety** — asks *"Discard drawing?"* when there are unsaved strokes | `src/screens/DrawingScreen.tsx` (`usePreventRemove`) |
 | 12 | **Dark / white canvas toggle** so bright colours are always visible | `src/screens/DrawingScreen.tsx` |
+| 13 | **About screen** — app logo, name, version, and team details | `src/screens/AboutScreen.tsx`, `src/constants/appInfo.ts` |
 
 ---
 
@@ -54,10 +55,14 @@ DrawingBoardApp/
    │  ├─ IconButton.tsx        # the one button primitive (square / pill / active / disabled)
    │  ├─ PreviewModal.tsx      # full-screen preview
    │  ├─ SizePicker.tsx        # the "Size:" dots row
+   │  ├─ TeamMemberCard.tsx    # developer name + roll number card
    │  └─ Toolbar.tsx           # Undo/Redo | Pen/Eraser | Preview/Share
+   ├─ constants/
+   │  └─ appInfo.ts            # app name, version, and team members
    ├─ hooks/
    │  └─ useDrawing.ts         # ⭐ strokes + undo/redo reducer (single source of truth)
    ├─ screens/
+   │  ├─ AboutScreen.tsx       # app info, logo, and team details
    │  ├─ DrawingScreen.tsx     # the main screen
    │  └─ GalleryScreen.tsx     # "My Drawings" grid
    ├─ theme/                   # colors.ts, spacing.ts, index.ts

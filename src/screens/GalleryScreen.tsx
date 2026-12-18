@@ -28,6 +28,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CanvasArtwork } from '../components/CanvasArtwork';
+import { IconButton } from '../components/IconButton';
 import { colors, fontSize, radius, spacing } from '../theme';
 import type { Drawing, RootStackParamList } from '../types';
 import { formatDateTime } from '../utils/format';
@@ -84,6 +85,11 @@ export function GalleryScreen({ navigation }: Props) {
   const handleNew = useCallback(() => {
     selectionFeedback();
     navigation.navigate('Drawing');
+  }, [navigation]);
+
+  const handleAbout = useCallback(() => {
+    selectionFeedback();
+    navigation.navigate('About');
   }, [navigation]);
 
   const confirmDelete = useCallback((drawing: Drawing) => {
@@ -188,6 +194,11 @@ export function GalleryScreen({ navigation }: Props) {
           <View style={styles.countBadge}>
             <Text style={styles.countText}>{drawings.length}</Text>
           </View>
+          <IconButton
+            name="info"
+            onPress={handleAbout}
+            accessibilityLabel="About this app"
+          />
         </View>
       </View>
 
@@ -257,6 +268,7 @@ const styles = StyleSheet.create({
   },
   appBarSideRight: {
     justifyContent: 'flex-end',
+    gap: spacing.xs,
   },
   logoFrame: {
     width: 34,

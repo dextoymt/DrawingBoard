@@ -20,6 +20,7 @@ import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AboutScreen } from './src/screens/AboutScreen';
 import { DrawingScreen } from './src/screens/DrawingScreen';
 import { GalleryScreen } from './src/screens/GalleryScreen';
 import { colors } from './src/theme';
@@ -66,6 +67,7 @@ export default function App() {
           >
             <Stack.Screen name="Gallery" component={GalleryScreen} />
             <Stack.Screen name="Drawing" component={DrawingScreen} />
+            <Stack.Screen name="About" component={AboutScreen} />
           </Stack.Navigator>
         </NavigationContainer>
       </SafeAreaProvider>
