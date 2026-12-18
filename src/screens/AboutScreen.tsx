@@ -3,10 +3,11 @@
  */
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IconButton } from '../components/IconButton';
-import { colors, fontSize, spacing } from '../theme';
+import { APP_INFO } from '../constants/appInfo';
+import { colors, fontSize, radius, spacing } from '../theme';
 import type { RootStackParamList } from '../types';
 import { selectionFeedback } from '../utils/haptics';
 
@@ -44,7 +45,22 @@ export function AboutScreen({ navigation }: Props) {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        {/* App brand card and team list will be added in the next steps. */}
+        {/* ---- App identity card (logo, name, version) ---------------- */}
+        <View style={styles.brandCard}>
+          <View style={styles.logoFrame}>
+            <Image
+              source={require('../../assets/logo.png')}
+              style={styles.logoImage}
+              resizeMode="cover"
+              accessibilityLabel={`${APP_INFO.name} logo`}
+            />
+          </View>
+          <Text style={styles.appName}>{APP_INFO.name}</Text>
+          <View style={styles.versionPill}>
+            <Text style={styles.versionText}>Version {APP_INFO.version}</Text>
+          </View>
+          <Text style={styles.tagline}>{APP_INFO.tagline}</Text>
+        </View>
       </ScrollView>
     </View>
   );
@@ -77,5 +93,56 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
     gap: spacing.lg,
+  },
+  brandCard: {
+    alignItems: 'center',
+    backgroundColor: colors.card,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.xl,
+  },
+  logoFrame: {
+    width: 96,
+    height: 96,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: spacing.md,
+  },
+  logoImage: {
+    width: '100%',
+    height: '100%',
+    // Crop the thin outer black border of logo.png so the squircle fills the frame cleanly.
+    transform: [{ scale: 1.07 }],
+  },
+  appName: {
+    color: colors.textPrimary,
+    fontSize: fontSize.xl,
+    fontWeight: '700',
+    letterSpacing: 0.3,
+  },
+  versionPill: {
+    marginTop: spacing.xs,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    borderRadius: radius.pill,
+    backgroundColor: colors.accentSoft,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  versionText: {
+    color: colors.accentLight,
+    fontSize: fontSize.xs,
+    fontWeight: '600',
+  },
+  tagline: {
+    marginTop: spacing.md,
+    textAlign: 'center',
+    color: colors.textSecondary,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
   },
 });
