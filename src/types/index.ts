@@ -75,6 +75,16 @@ export interface Drawing {
 }
 
 /**
+ * A team member / contributor entry shown on the About screen.
+ */
+export interface TeamMember {
+  id: string;
+  name: string;
+  rollNumber: string;
+  role?: string;
+}
+
+/**
  * Routes registered on the root native stack.
  *
  * `Drawing` accepts an optional `drawingId`; when it is present the screen
@@ -83,4 +93,5 @@ export interface Drawing {
 export type RootStackParamList = {
   Drawing: { drawingId?: string } | undefined;
   Gallery: undefined;
+  About: undefined;
 };
