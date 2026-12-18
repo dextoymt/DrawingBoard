@@ -19,6 +19,7 @@ import {
   ActivityIndicator,
   Alert,
   FlatList,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -169,9 +170,17 @@ export function GalleryScreen({ navigation }: Props) {
     <View style={styles.screen}>
       {/* ---- App bar -------------------------------------------------- */}
       <View style={[styles.appBar, { paddingTop: insets.top + spacing.sm }]}>
-        {/* No back arrow — this is the home screen. The left spacer keeps the
-            title perfectly centred against the count badge on the right. */}
-        <View style={styles.appBarSide} />
+        {/* App logo on the left; width matches the right side so the title stays centred. */}
+        <View style={styles.appBarSide}>
+          <View style={styles.logoFrame}>
+            <Image
+              source={require('../../assets/logo.png')}
+              style={styles.logoImage}
+              resizeMode="cover"
+              accessibilityLabel="Drawing Board logo"
+            />
+          </View>
+        </View>
         <Text style={styles.title} numberOfLines={1}>
           My Drawings
         </Text>
@@ -248,6 +257,20 @@ const styles = StyleSheet.create({
   },
   appBarSideRight: {
     justifyContent: 'flex-end',
+  },
+  logoFrame: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.sm,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  logoImage: {
+    width: '100%',
+    height: '100%',
+    // Crop the thin outer black border of logo.png so the squircle fills the badge cleanly.
+    transform: [{ scale: 1.07 }],
   },
   title: {
     flex: 1,
